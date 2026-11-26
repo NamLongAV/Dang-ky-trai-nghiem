@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thiệp mời tham quan và trải nghiệm showroom Cinema Living by Nam Long AV.">
+  <meta name="theme-color" content="#09080a">
+  <title>Cinema Living by Nam Long AV | Thiệp mời showroom</title>
+  <link rel="preload" as="image" href="assets/black-curtain-left.webp">
+  <link rel="preload" as="image" href="assets/black-curtain-right.webp">
+  <link rel="stylesheet" href="styles.css?v=f437fabcd276">
+  <script defer src="app.js?v=e671b9fca9a6"></script>
+  <script defer src="fireworks.js?v=cinema2"></script>
+</head>
+
+<body>
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <canvas class="welcome-fireworks" id="welcome-fireworks" aria-hidden="true"></canvas>
+    <div class="welcome-card">
+      <div class="welcome-copy">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <p class="eyebrow">Trân trọng kính mời</p>
+        <p class="invite-line">Quý khách hàng đến tham quan<br class="wide-only"> và trải nghiệm</p>
+        <h1 id="welcome-title">
+          <span class="showroom-label">Showroom</span>
+          Cinema Living
+          <span class="byline">by Nam Long AV</span>
+        </h1>
+        <span class="open-invitation-ring">
+          <svg class="invite-border" viewBox="0 0 140 56" preserveAspectRatio="none" aria-hidden="true"
+            focusable="false">
+            <rect class="invite-border-track" x="1" y="1" width="138" height="54" rx="27" />
+            <rect class="invite-border-light" x="1" y="1" width="138" height="54" rx="27" pathLength="100" />
+          </svg>
+          <button class="button" id="open-invitation" type="button" aria-controls="showroom-content">Mở thiệp</button>
+        </span>
+        <noscript>
+          <p>Vui lòng bật JavaScript để mở thiệp.</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <div class="opening-curtain" aria-hidden="true" hidden>
+    <span class="curtain-panel curtain-left"></span>
+    <span class="curtain-panel curtain-right"></span>
+  </div>
+
+  <div id="showroom-content" hidden>
+    <main class="invite-page">
+      <section class="hero" aria-labelledby="showroom-title">
+        <div class="hero-copy">
+          <span class="ornament" aria-hidden="true">✦</span>
+          <p class="eyebrow">Tham quan và trải nghiệm showroom</p>
+          <h1 id="showroom-title" tabindex="-1">Cinema Living</h1>
+          <p class="byline">by Nam Long AV</p>
+        </div>
+        <div class="hero-media">
+          <img class="hero-image" src="assets/showroom-hero.webp"
+            alt="Showroom Cinema Living với màn chiếu lớn, hệ loa hai bên và sofa sáng màu" width="2048" height="1536"
+            fetchpriority="high">
+        </div>
+      </section>
+
+      <section class="invitation-note visit-section" id="loi-moi" aria-labelledby="invitation-title">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <h2 id="invitation-title">Lời mời từ Nam Long AV</h2>
+        <p>Kính mời Quý khách đến showroom Cinema Living tại TP. Hồ Chí Minh để trải nghiệm phòng phim tại gia trong một
+          không gian được bố trí như một buổi chiếu riêng.</p>
+        <p>Nếu Quý khách đang cân nhắc làm phòng phim hoặc nâng cấp một góc giải trí sẵn có, đây là dịp để nghe nhìn
+          trực tiếp và trao đổi về nhu cầu của mình.</p>
+      </section>
+
+      <section class="visit-section" id="lo-trinh" aria-labelledby="itinerary-title">
+        <h2 id="itinerary-title">Lộ trình tham quan gợi ý</h2>
+        <ol class="visit-steps">
+          <li>
+            <h3>Làm quen với phòng chiếu</h3>
+            <p>Chọn vị trí ngồi, xem khoảng cách từ ghế đến màn chiếu và quan sát cách bố trí hệ thống trong phòng.</p>
+          </li>
+          <li>
+            <h3>Thưởng thức trích đoạn phim</h3>
+            <p>Xem một đoạn phim có cả cảnh sáng, cảnh tối và lời thoại để dễ cảm nhận sự phối hợp giữa hình ảnh và âm
+              thanh.</p>
+          </li>
+          <li>
+            <h3>Trao đổi về không gian tại nhà</h3>
+            <p>Chia sẻ cách Quý khách thường xem phim và điều muốn cải thiện để cùng xác định những ưu tiên khi làm
+              phòng.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="experiences" id="trai-nghiem" aria-labelledby="experiences-title">
+        <h2 id="experiences-title">Trải nghiệm phòng phim</h2>
+        <p class="section-intro">Mời Quý khách ngả lưng và thưởng thức một trích đoạn phim trên màn chiếu lớn. Từ hình
+          ảnh, âm thanh đến ánh sáng, từng chi tiết góp phần tái hiện cảm giác xem phim tại rạp ngay trong không gian
+          tại gia.</p>
+        <dl class="experience-list">
+          <div>
+            <dt>
+              <span class="experience-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <rect x="3" y="6" width="26" height="18" rx="2" />
+                  <path d="M16 24v3m-6 0h12" />
+                </svg>
+              </span>
+              Hình ảnh màn lớn
+            </dt>
+            <dd>Quan sát màu sắc, độ tương phản và chi tiết trong cả cảnh sáng lẫn cảnh tối ngay từ chỗ ngồi.</dd>
+          </div>
+          <div>
+            <dt>
+              <span class="experience-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M5 12h5l7-6v20l-7-6H5zM21 12a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14m3-17a14 14 0 0 1 0 20" />
+                </svg>
+              </span>
+              Âm thanh đa kênh
+            </dt>
+            <dd>Nghe lời thoại từ phía màn chiếu, tiếng động chuyển động quanh ghế và nhạc phim lan tỏa khắp phòng.
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <span class="experience-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path d="M8 16V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7M6 24h20M9 24v3m14-3v3" />
+                  <path
+                    d="M6 15a3 3 0 0 1 3 3v2h14v-2a3 3 0 0 1 6 0v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3Z" />
+                </svg>
+              </span>
+              Không gian phòng phim
+            </dt>
+            <dd>Thử ghế, xem ánh sáng dẫn lối và tìm hiểu cách xử lý âm học để hình dung cách bố trí phòng phim tại
+              nhà.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="album" id="album" aria-labelledby="album-title">
+        <span class="ornament" aria-hidden="true">✦</span>
+        <h2 id="album-title">Album phòng phim</h2>
+        <div class="carousel">
+          <div class="slides" id="cinema-slides" role="group" tabindex="0"
+            aria-label="Ảnh phòng phim. Dùng phím mũi tên để đổi ảnh.">
+            <button type="button" class="photo-button" data-position="0" aria-label="Phóng to ảnh phòng chiếu"><img
+                src="assets/album-mat-ben.webp" alt="Toàn cảnh phòng chiếu" width="768" height="512" loading="lazy"
+                draggable="false"></button>
+            <button type="button" class="photo-button" data-position="1" tabindex="-1"
+              aria-label="Chọn ảnh màn chiếu"><img src="assets/album-trinh-chieu.webp" alt="Màn chiếu lớn" width="768"
+                height="512" loading="lazy" draggable="false"></button>
+            <button type="button" class="photo-button" data-position="2" tabindex="-1"
+              aria-label="Chọn ảnh hệ thống âm thanh"><img src="assets/album-man-chieu.webp"
+                alt="Loa và vách xử lý âm học" width="768" height="512" loading="lazy" draggable="false"></button>
+            <button type="button" class="photo-button" data-position="-2" tabindex="-1"
+              aria-label="Chọn ảnh ghế và ánh sáng"><img src="assets/album-mat-sau.webp"
+                alt="Ghế da và ánh sáng phòng phim" width="768" height="512" loading="lazy" draggable="false"></button>
+            <button type="button" class="photo-button" data-position="-1" tabindex="-1"
+              aria-label="Chọn ảnh máy chiếu"><img src="assets/album-loa.webp"
+                alt="Máy chiếu và chùm sáng trong phòng phim" width="720" height="1080" loading="lazy"
+                draggable="false"></button>
+          </div>
+          <button type="button" class="carousel-arrow previous" aria-label="Ảnh trước"
+            aria-controls="cinema-slides">‹</button>
+          <button type="button" class="carousel-arrow next" aria-label="Ảnh sau"
+            aria-controls="cinema-slides">›</button>
+        </div>
+        <div class="carousel-dots" aria-label="Chọn ảnh phòng phim">
+          <button type="button" aria-label="Toàn cảnh phòng chiếu" aria-current="true"></button>
+          <button type="button" aria-label="Màn chiếu lớn"></button>
+          <button type="button" aria-label="Loa và vách xử lý âm học"></button>
+          <button type="button" aria-label="Ghế da và ánh sáng phòng phim"></button>
+          <button type="button" aria-label="Máy chiếu và chùm sáng trong phòng phim"></button>
+        </div>
+      </section>
+
+      <section class="visit-section consultation" id="tu-van" aria-labelledby="consultation-title">
+        <div>
+          <h2 id="consultation-title">Tư vấn phòng phim theo nhu cầu</h2>
+          <p class="section-intro">Một góc xem phim kết hợp phòng khách và một phòng chiếu riêng có những ưu tiên khác
+            nhau. Quý khách có thể mang theo kích thước, ảnh chụp hoặc sơ đồ phòng để buổi trao đổi cụ thể hơn.</p>
+        </div>
+        <dl class="consultation-topics">
+          <div>
+            <dt>Không gian hiện có</dt>
+            <dd>Diện tích phòng, vị trí ghế, khoảng cách chiếu và nguồn sáng tự nhiên.</dd>
+          </div>
+          <div>
+            <dt>Thói quen sử dụng</dt>
+            <dd>Xem phim, chơi game, nghe nhạc hay kết hợp nhiều nhu cầu trong cùng một phòng.</dd>
+          </div>
+          <div>
+            <dt>Hạng mục ưu tiên</dt>
+            <dd>Trao đổi xem nên bắt đầu từ màn chiếu, hệ thống loa hay bố trí ánh sáng và âm học.</dd>
+          </div>
+        </dl>
+        <button class="button outline" id="open-booking" type="button" aria-haspopup="dialog"
+          aria-controls="booking-dialog">Liên hệ hẹn trải nghiệm</button>
+      </section>
+
+      <section class="visit-section visit-faq" id="cau-hoi" aria-labelledby="faq-title">
+        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <details>
+          <summary>Nên liên hệ trước khi đến như thế nào?</summary>
+          <p>Quý khách có thể gọi Nam Long AV theo số ở phần <a href="#dia-diem">Địa điểm tham quan</a> để trao đổi
+            trước về thời gian và nhu cầu trải nghiệm.</p>
+        </details>
+        <details>
+          <summary>Chưa có bản vẽ phòng thì có thể tham khảo được không?</summary>
+          <p>Quý khách có thể bắt đầu bằng cách xem và nghe thử tại showroom. Nếu đã có ảnh phòng hoặc kích thước ước
+            tính, những thông tin này sẽ giúp buổi trao đổi sát với không gian nhà mình hơn.</p>
+        </details>
+        <details>
+          <summary>Có thể trao đổi về việc nâng cấp phòng phim đang dùng không?</summary>
+          <p>Quý khách có thể mang theo danh sách thiết bị đang dùng và chia sẻ điểm muốn cải thiện, chẳng hạn lời thoại
+            khó nghe, màn chiếu hơi nhỏ hoặc ánh sáng làm giảm độ tương phản.</p>
+        </details>
+      </section>
+
+      <section class="visit" id="dia-diem" aria-labelledby="visit-title">
+        <div>
+          <p class="eyebrow">Địa điểm tham quan</p>
+          <h2 id="visit-title">Cinema Living</h2>
+          <address>251–251A Ung Văn Khiêm, P. Thạnh Mỹ Tây, TP. Hồ Chí Minh</address>
+          <p>Liên hệ Nam Long AV để hẹn thời gian trải nghiệm phòng phim.</p>
+        </div>
+        <div class="visit-actions">
+          <a class="button"
+            href="https://www.google.com/maps/search/?api=1&amp;query=251-251A+Ung+V%C4%83n+Khi%C3%AAm%2C+Th%E1%BA%A1nh+M%E1%BB%B9+T%C3%A2y%2C+H%E1%BB%93+Ch%C3%AD+Minh"
+            target="_blank" rel="noopener">Xem đường đi</a>
+          <a class="button outline" href="tel:+842466881088">024 6688 1088</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#showroom-title">Cinema Living <span>by Nam Long AV</span></a>
+      <p style="font-style: italic;">Hân hạnh đón tiếp Quý khách!</p>
+    </footer>
+
+    <button class="music" id="music-toggle" type="button" aria-label="Bật nhạc">
+      <svg class="music-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M12 3h6v4h-4v10a4 4 0 1 1-2-3.46V3Z" />
+      </svg>
+    </button>
+    <audio id="soundtrack" src="assets/apalonbeats-showroom.mp3" preload="none" loop></audio>
+
+    <dialog id="booking-dialog" aria-labelledby="booking-title" aria-describedby="booking-description">
+      <form method="dialog">
+        <button class="close" aria-label="Đóng lịch hẹn" type="submit">×</button>
+      </form>
+      <h2 id="booking-title">Hẹn trải nghiệm</h2>
+      <p id="booking-description">Điền thông tin để soạn email hẹn lịch với Nam Long AV.</p>
+      <form id="booking-form" action="mailto:info@namlongav.vn">
+        <label for="booking-name">Họ và tên <span>(bắt buộc)</span></label>
+        <input id="booking-name" name="name" type="text" autocomplete="name" maxlength="100" required autofocus>
+        <label for="booking-phone">Số điện thoại <span>(bắt buộc)</span></label>
+        <input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required>
+        <label for="booking-date">Ngày muốn đến <span>(không bắt buộc)</span></label>
+        <input id="booking-date" name="date" type="date">
+        <button class="button" type="submit">Soạn email hẹn lịch</button>
+        <p id="booking-status" role="status"></p>
+        <a class="button outline" id="booking-email" hidden>Mở email để gửi</a>
+      </form>
+    </dialog>
+
+    <dialog id="photo-dialog" aria-label="Album phòng phim">
+      <p id="photo-count" aria-live="polite" aria-atomic="true"></p>
+      <form method="dialog" class="lightbox-dismiss">
+        <button class="close" aria-label="Đóng ảnh" type="submit" autofocus>×</button>
+      </form>
+      <div class="lightbox-stage">
+        <button class="lightbox-prev" type="button" aria-label="Ảnh trước">‹</button>
+        <img id="large-photo" alt="">
+        <button class="lightbox-next" type="button" aria-label="Ảnh sau">›</button>
+      </div>
+      <div class="lightbox-thumbnails" role="group" aria-label="Ảnh thu nhỏ"></div>
+    </dialog>
+  </div>
+</body>
+
+</html>
