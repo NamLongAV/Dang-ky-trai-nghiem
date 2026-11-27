@@ -10,7 +10,7 @@
   <link rel="preload" as="image" href="assets/black-curtain-left.webp">
   <link rel="preload" as="image" href="assets/black-curtain-right.webp">
   <link rel="stylesheet" href="styles.css?v=f437fabcd276">
-  <script defer src="app.js?v=e671b9fca9a6"></script>
+  <script defer src="app.js?v=booking-sheets1"></script>
   <script defer src="fireworks.js?v=cinema2"></script>
 </head>
 
@@ -252,17 +252,17 @@
         <button class="close" aria-label="Đóng lịch hẹn" type="submit">×</button>
       </form>
       <h2 id="booking-title">Hẹn trải nghiệm</h2>
-      <p id="booking-description">Điền thông tin để soạn email hẹn lịch với Nam Long AV.</p>
-      <form id="booking-form" action="mailto:info@namlongav.vn">
+      <p id="booking-description">Để lại thông tin để Nam Long AV liên hệ xác nhận lịch trải nghiệm.</p>
+      <form id="booking-form" method="post"
+        data-endpoint="https://script.google.com/macros/s/AKfycbyG7S1MGYQopnwUGaVKFMytr6jSLTcSX1Dc7Nb6QIMg77zC8rPrnyx4ZzpMW6oxbUpBog/exec">
         <label for="booking-name">Họ và tên <span>(bắt buộc)</span></label>
         <input id="booking-name" name="name" type="text" autocomplete="name" maxlength="100" required autofocus>
         <label for="booking-phone">Số điện thoại <span>(bắt buộc)</span></label>
         <input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required>
-        <label for="booking-date">Ngày muốn đến <span>(không bắt buộc)</span></label>
+        <label for="booking-date">Thời gian tham gia <span>(không bắt buộc)</span></label>
         <input id="booking-date" name="date" type="date">
-        <button class="button" type="submit">Soạn email hẹn lịch</button>
+        <button class="button" type="submit">Gửi</button>
         <p id="booking-status" role="status"></p>
-        <a class="button outline" id="booking-email" hidden>Mở email để gửi</a>
       </form>
     </dialog>
 

@@ -268,7 +268,8 @@ const bookingName = document.querySelector('#booking-name');
 const bookingPhone = document.querySelector('#booking-phone');
 const bookingDate = document.querySelector('#booking-date');
 const bookingStatus = document.querySelector('#booking-status');
-const bookingEmail = document.querySelector('#booking-email');
+const bookingSubmit = bookingForm.querySelector('button[type="submit"]');
+let bookingRequest;
 
 document.querySelector('#open-booking').addEventListener('click', () => {
   bookingDate.min = new Intl.DateTimeFormat('sv-SE', {
@@ -282,38 +283,59 @@ document.querySelector('#open-booking').addEventListener('click', () => {
 
 bookingForm.addEventListener('input', (event) => {
   event.target.setCustomValidity('');
-  bookingEmail.hidden = true;
-  bookingEmail.removeAttribute('href');
-  bookingStatus.textContent = '';
+  if (!bookingSubmit.disabled) bookingStatus.textContent = '';
 });
 
-bookingForm.addEventListener('submit', (event) => {
+bookingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (bookingSubmit.disabled) return;
   const data = new FormData(bookingForm);
   const name = data.get('name').trim();
   const phone = data.get('phone').trim();
   const digits = phone.replace(/[^0-9]/g, '');
   bookingName.setCustomValidity(name ? '' : 'Vui lòng nhập họ và tên.');
   bookingPhone.setCustomValidity(
-    /^[+]?[0-9 ().-]+$/.test(phone) && digits.length >= 8 && digits.length <= 15
-      ? '' : 'Vui lòng nhập số điện thoại hợp lệ.',
+    /^[+]?[0-9 ().-]+$/.test(phone) && digits.length >= 10 && digits.length <= 11
+      ? '' : 'Số điện thoại phải có 10 hoặc 11 chữ số.',
   );
   if (!bookingForm.reportValidity()) return;
 
-  const date = data.get('date');
-  const subject = 'Hẹn trải nghiệm phòng phim Cinema Living';
-  const message = [
-    'Kính gửi Nam Long AV,',
-    '',
-    'Tôi muốn hẹn trải nghiệm phòng phim tại showroom Cinema Living TP. Hồ Chí Minh.',
-    `Họ và tên: ${name}`,
-    `Số điện thoại: ${phone}`,
-    ...(date ? [`Ngày muốn đến: ${date.split('-').reverse().join('/')}`] : []),
-    '',
-    'Cảm ơn Nam Long AV.',
-  ].join('\r\n');
+  const endpoint = bookingForm.dataset.endpoint.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
+    bookingStatus.textContent = 'Form chưa được kết nối với Google Sheets.';
+    return;
+  }
 
-  bookingEmail.href = `${bookingForm.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-  bookingStatus.textContent = 'Đã soạn nội dung. Mở ứng dụng email để kiểm tra và gửi.';
-  bookingEmail.hidden = false;
+  const body = new URLSearchParams({ name, phone, date: data.get('date') });
+  const details = body.toString();
+  if (bookingRequest?.details !== details) {
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+      byte.toString(16).padStart(2, '0')).join('');
+    bookingRequest = { details, id };
+  }
+  body.set('requestId', bookingRequest.id);
+  for (const field of [bookingName, bookingPhone, bookingDate, bookingSubmit]) field.disabled = true;
+  bookingStatus.textContent = 'Đang gửi…';
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const response = await fetch(endpoint, { method: 'POST', body, signal: controller.signal });
+    const result = await response.json();
+    if (result?.code === 'DUPLICATE_PHONE') {
+      bookingStatus.textContent = 'Số điện thoại đã tồn tại.';
+      return;
+    }
+    if (!response.ok || result.ok !== true || result.requestId !== bookingRequest.id) {
+      throw new Error('Booking was not confirmed');
+    }
+    bookingRequest = undefined;
+    bookingForm.reset();
+    bookingStatus.textContent = 'Đã gửi yêu cầu. Nam Long AV sẽ liên hệ xác nhận lịch.';
+  } catch {
+    bookingStatus.textContent = 'Chưa xác nhận được yêu cầu. Vui lòng bấm Gửi để thử lại.';
+  } finally {
+    window.clearTimeout(timeout);
+    for (const field of [bookingName, bookingPhone, bookingDate, bookingSubmit]) field.disabled = false;
+  }
 });
